@@ -22,19 +22,33 @@ fde-l1-skills/
     └── 归还观察.csv
 ```
 
-## 怎么用（Codex / Claude Code / 其他本地 AI 助手）
+## 最快安装方式（3 种任选）
 
-### 方式一：在支持本地 Skill 的工具里直接加载（如 Codex）
+### 方式一：直接给你的 AI Agent 发一句话（最省事，推荐）
 
-把仓库里的 `l1-find-scenarios`、`l1-build-scenario`、`l1-scenario-review` 三个文件夹复制到你项目目录的 `.agents/skills/` 下，然后按顺序调用：
+打开 Codex、Claude Code、Cursor、Antigravity 或任意支持本地工具的 AI Agent，直接发送下面这句话：
+
+```text
+帮我从 https://github.com/maitirula8-wq/fde-l1-skills 安装里面的 3 个 Skill（l1-find-scenarios、l1-build-scenario、l1-scenario-review），并把里面的「练习场景」文件夹也下载到本地，装好后用练习场景带我走一遍。
+```
+
+### 方式二：终端一行命令安装（自动识别全部 3 个 Skill）
+
+```bash
+npx skills add maitirula8-wq/fde-l1-skills
+```
+
+装好后按顺序调用：
 
 1. **找题**：输入 `$l1-find-scenarios`，让它先盘点「练习场景」目录，按真实决策、可用原件、异常样本、是否可验收给出推荐。
 2. **出题**：输入 `$l1-build-scenario`，用练习资料生成正式题面和本地验收基线（题面与基线分开保存，不要把答案喂进试跑对话）。
 3. **验收**：输入 `$l1-scenario-review`，按 `练习场景/借用交接规则.md` 回读实际生成的产物，独立复算后逐项出验收表。
 
-### 方式二：用其他能读本地文件的 AI 助手
+### 方式三：浏览器直接下载 ZIP（手动使用）
 
-直接把对应文件夹里的 `SKILL.md` 和你合规准备好的脱敏工作资料一起交给助手，按找题 → 出题 → 验收三步分开对话执行即可。
+点击下载压缩包：`https://github.com/maitirula8-wq/fde-l1-skills/archive/refs/heads/main.zip`
+
+解压后，支持本地 Skill 的工具可将三个技能文件夹复制到项目的 `.agents/skills/` 目录；其他本地 AI 助手直接把对应文件夹里的 `SKILL.md` 和你合规准备好的脱敏资料一起喂给它即可。
 
 ## 使用自己工作资料时的注意事项
 
